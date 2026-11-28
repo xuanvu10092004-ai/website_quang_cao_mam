@@ -310,6 +310,59 @@ function injectContactInfo() {
 
 
 /* ============================================================
+   LIGHTBOX – PHÓNG TO ẢNH KHI NHẤN
+   ============================================================ */
+
+/**
+ * Khởi tạo lightbox cho các ảnh có class .js-zoomable:
+ * - Nhấn vào ảnh → mở lightbox hiển thị ảnh rõ nét
+ * - Nhấn nút đóng, nhấn nền tối hoặc phím Escape → đóng lightbox
+ */
+function initLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const closeBtn = document.getElementById('lightboxClose');
+  const zoomables = document.querySelectorAll('.js-zoomable');
+
+  if (!lightbox || !lightboxImg || zoomables.length === 0) return;
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+    lightboxImg.alt = '';
+  }
+
+  zoomables.forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeLightbox);
+  }
+
+  // Nhấn ra ngoài ảnh (vào nền tối) để đóng
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  // Nhấn phím Escape để đóng
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+}
+
+
+/* ============================================================
    KHỞI ĐỘNG ỨNG DỤNG
    Chạy sau khi DOM đã sẵn sàng
    ============================================================ */
@@ -317,6 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProducts();    // 1. Render danh sách sản phẩm
   initNavbar();        // 2. Navbar sticky + hamburger + active link
   initHero();          // 3. Hero animation khi ảnh tải xong
-  initScrollTop();     // 4. Nút cuộn lên đầu trang
-  injectContactInfo(); // 5. Điền link điện thoại / Zalo / Facebook
+  initLightbox();      // 4. Phóng to ảnh đóng thùng & tin nhắn khách hàng
+  initScrollTop();     // 5. Nút cuộn lên đầu trang
+  injectContactInfo(); // 6. Điền link điện thoại / Zalo / Facebook
 });

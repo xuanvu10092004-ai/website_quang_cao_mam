@@ -255,6 +255,79 @@
 
 
     <!-- ============================================================
+         PROOF SECTION – Hình ảnh đóng thùng sỉ & khách đặt thực tế
+         Gồm 2 phần:
+           1. Ảnh đóng thùng sỉ chai 500ml giao bạn hàng lớn
+           2. Ảnh chụp tin nhắn khách quen đặt mắm
+         ============================================================ -->
+    <section class="section proof-section" id="thuc-te" aria-label="Hình ảnh đóng thùng và khách đặt hàng">
+      <div class="proof-inner">
+
+        <span class="section-label">Thực tế giao hàng</span>
+        <h2 class="section-title">Đóng thùng sỉ<br/><em>&amp; khách quen đặt mắm</em></h2>
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <!-- Phần 1: Đóng thùng sỉ giao bạn hàng lớn -->
+        <div class="proof-wholesale">
+          <div class="proof-wholesale-img">
+            <img
+              src="./assets/dong-thung-si.jpg"
+              alt="Đóng thùng mắm nhĩ 500ml bọc kín chuẩn bị giao cho bạn hàng lớn"
+              class="js-zoomable"
+              loading="lazy"
+            />
+          </div>
+          <div class="proof-wholesale-body">
+            <p class="proof-kicker">Giao sỉ &amp; bạn hàng lớn</p>
+            <h3>Gói thùng nhỏ nửa lít cẩn thận trước khi gửi đi</h3>
+            <p>
+              Ngoài bán lẻ từng chai cho bữa cơm gia đình, nhà còn nhận đóng thùng
+              sỉ loại chai 500ml hoặc giao theo lít cho khách lấy nhiều và các bạn hàng lớn.
+              Mỗi thùng đều được xếp gọn, bọc túi nilon kín và buộc chắc chắn trước khi
+              giao tận nơi hoặc gửi đi xa.
+            </p>
+            <a href="#lien-he" class="proof-cta">Liên hệ hỏi giá sỉ</a>
+          </div>
+        </div>
+
+        <!-- Phần 2: Ảnh chụp tin nhắn khách quen đặt mắm -->
+        <div class="proof-feedback">
+          <div class="proof-feedback-head">
+            <h3>Tin nhắn khách quen đặt mắm</h3>
+            <p>
+              Một vài tin nhắn khách quen nhắn đặt qua Zalo — ngoài ra phần lớn
+              khách vẫn quen gọi điện thoại trực tiếp cho gia đình.
+              <em>(Nhấn vào ảnh để xem rõ hơn)</em>
+            </p>
+          </div>
+
+          <div class="feedback-grid" role="list">
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-1.jpg" alt="Tin nhắn khách đặt mắm thùng" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-2.jpg" alt="Tin nhắn khách quen đặt 3 mắm ăn 3 mắm nấu" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-3.jpg" alt="Tin nhắn khách đặt 10 lít mắm" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-4.jpg" alt="Tin nhắn khách hẹn giao mắm tận nhà" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-5.jpg" alt="Tin nhắn khách nhắn gửi mắm và gọi điện" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-6.jpg" alt="Tin nhắn khách quen đặt 2 lít mắm" class="js-zoomable" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
          TRADITIONAL VALUES – Giá trị truyền thống
          Thiết kế tối giản, tập trung vào nội dung và typography
          ============================================================ -->
@@ -376,6 +449,12 @@
     </div>
   </footer>
 
+
+  <!-- Lightbox xem ảnh phóng to (mở khi nhấn vào ảnh đóng thùng / feedback) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Xem ảnh phóng to">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  </div>
 
   <!-- Nút cuộn lên đầu trang -->
   <button id="scrollTop" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
