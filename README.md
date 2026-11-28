@@ -1,17 +1,17 @@
-# 🐟 Website Mắm Truyền Thống Nhà Làm
+#  Website Mắm Truyền Thống Nhà Làm
 
 Trang web tĩnh (HTML/CSS/JS thuần) quảng cáo nước mắm truyền thống nhà làm.  
 Không cần backend, không cần database — dễ chỉnh sửa và deploy.
 
 ---
 
-## 📂 Cấu trúc thư mục
+##  Cấu trúc thư mục
 
 ```
 website quảng cáo mắm/
 ├── index.html          ← Trang chính (bố cục, header, footer)
 ├── style.css           ← Toàn bộ giao diện (màu sắc, layout, responsive)
-├── data.js             ← ⭐ DỮ LIỆU SẢN PHẨM – chỉnh sửa tại đây
+├── data.js             ←  DỮ LIỆU SẢN PHẨM – chỉnh sửa tại đây
 ├── app.js              ← Logic render thẻ sản phẩm, scroll-top, v.v.
 ├── vercel.json         ← Cấu hình deploy Vercel
 └── assets/             ← Thư mục đặt ảnh chai mắm
@@ -22,7 +22,7 @@ website quảng cáo mắm/
 
 ---
 
-## 🖼️ Thêm ảnh chai mắm
+##  Thêm ảnh chai mắm
 
 1. Chụp ảnh hoặc chuẩn bị ảnh chai mắm (định dạng `.jpg` hoặc `.png`).
 2. Đặt ảnh vào thư mục `assets/`.
@@ -32,7 +32,7 @@ website quảng cáo mắm/
 
 ---
 
-## ✏️ Chỉnh sửa sản phẩm / giá
+##  Chỉnh sửa sản phẩm / giá
 
 Mở file **`data.js`** và sửa mảng `PRODUCTS`:
 
@@ -56,7 +56,7 @@ const PRODUCTS = [
 
 ---
 
-## 📞 Đổi thông tin liên hệ
+##  Đổi thông tin liên hệ
 
 Mở **`data.js`**, sửa phần đầu file:
 
@@ -70,7 +70,7 @@ const CONTACT = {
 
 ---
 
-## 🚀 Chạy thử trên máy local
+##  Chạy thử trên máy local
 
 ### Cách 1 – Dùng VS Code (đơn giản nhất)
 1. Mở thư mục dự án bằng **VS Code**.
@@ -91,12 +91,12 @@ npx serve .
 # Trình duyệt tự mở tại địa chỉ hiển thị trên terminal
 ```
 
-> ⚠️ Không nên mở thẳng file `index.html` bằng cách double-click (giao thức `file://`)  
+>  Không nên mở thẳng file `index.html` bằng cách double-click (giao thức `file://`)  
 > vì một số trình duyệt sẽ chặn load JavaScript từ file cục bộ.
 
 ---
 
-## ☁️ Deploy lên Vercel (miễn phí)
+##  Deploy lên Vercel (miễn phí)
 
 ### Cách nhanh nhất – Vercel CLI
 
@@ -124,7 +124,7 @@ vercel
 
 ---
 
-## 💡 Mẹo nhỏ
+##  Mẹo nhỏ
 
 - **Đổi font**: Sửa biến `--font-serif` và `--font-sans` trong `style.css`.
 - **Đổi màu**: Sửa các biến `--bg-page`, `--accent`, `--bg-header`, v.v. trong `:root { }` của `style.css`.
