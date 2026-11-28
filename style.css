@@ -25,7 +25,7 @@
   --white-cream:   #FFFDF8;   /* trắng kem – nền card, text trên nền tối */
 
   /* --- Font --- */
-  --font-serif:    'Lora', Georgia, 'Times New Roman', serif;
+  --font-serif:    'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
   --font-sans:     'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
 
   /* --- Khoảng cách --- */
@@ -240,7 +240,7 @@ ul { list-style: none; }
 /* Tiêu đề lớn – Lora italic */
 .hero-title {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 600;
   color: var(--white-cream);
@@ -330,7 +330,7 @@ ul { list-style: none; }
 }
 
 .section-title em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--brown-dark);
 }
@@ -375,6 +375,74 @@ ul { list-style: none; }
   color: var(--text-main);
   line-height: 1.8;
   font-weight: 300;
+}
+
+/* Khối tư liệu lịch sử: ảnh và câu chuyện đặt cạnh nhau trên màn hình lớn */
+.heritage-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 0 0 3rem;
+  padding: 1.25rem 0 3rem;
+  border-bottom: 1px solid var(--cream-alt);
+}
+
+.heritage-story-image {
+  overflow: hidden;
+  background: var(--cream-alt);
+}
+
+.heritage-story-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.heritage-kicker {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+
+.heritage-story-body h3 {
+  color: var(--brown-dark);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+
+.heritage-story-body > p:not(.heritage-kicker) {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.heritage-source {
+  color: var(--brown-dark);
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.2rem;
+}
+
+.heritage-source:hover { color: var(--gold); }
+
+.heritage-caption {
+  display: block;
+  color: var(--brown-mid);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin-top: 0.8rem;
 }
 
 /* Grid 3 giá trị cốt lõi */
@@ -990,6 +1058,12 @@ ul { list-style: none; }
     gap: 1.5rem;
   }
 
+  .heritage-story {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding-bottom: 2.5rem;
+  }
+
   /* Products: 1 cột */
   .products-grid {
     grid-template-columns: 1fr;
@@ -1089,7 +1163,7 @@ ul { list-style: none; }
 }
 
 .trust-heading em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   color: var(--brown-dark);
 }

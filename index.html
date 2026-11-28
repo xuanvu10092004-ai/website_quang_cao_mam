@@ -18,13 +18,12 @@
 
   <!-- ============================================================
        Google Fonts
-       Lora       : tiêu đề – truyền thống, sang trọng
-       Be Vietnam Pro : nội dung – gọn, dễ đọc, dấu tiếng Việt tốt
+       Be Vietnam Pro : toàn bộ chữ – tự nhiên, gọn, dễ đọc, dấu tiếng Việt tốt
        ============================================================ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -58,6 +57,7 @@
         <li role="none"><a href="#hero"       class="nav-link" role="menuitem">Trang chủ</a></li>
         <li role="none"><a href="#cau-chuyen" class="nav-link" role="menuitem">Câu chuyện</a></li>
         <li role="none"><a href="#san-pham"   class="nav-link" role="menuitem">Sản phẩm</a></li>
+        <li role="none"><a href="#thuc-te"    class="nav-link" role="menuitem">Thực tế</a></li>
         <li role="none"><a href="#lien-he"    class="nav-link" role="menuitem">Liên hệ</a></li>
       </ul>
     </div>
@@ -152,6 +152,38 @@
           </p>
         </div>
 
+        <!-- Dấu nối với nghề mắm xưa và tư liệu làng nghề -->
+        <div class="heritage-story">
+          <div class="heritage-story-image">
+            <img
+              src="./assets/kho-mam-xua.jpg"
+              alt="Kho mắm xưa với thùng gỗ và người làm mắm tại Vĩnh Trường"
+              class="js-zoomable"
+              loading="lazy"
+            />
+          </div>
+          <div class="heritage-story-body">
+            <p class="heritage-kicker">Ký ức làng nghề</p>
+            <h3>Từ những thùng gỗ của ông bà</h3>
+            <p>
+              Nghề làm nước mắm ở Vĩnh Trường đã được gìn giữ qua nhiều thế hệ.
+              Những thùng gỗ, chum vại và thời gian ủ tự nhiên tạo nên nền tảng của
+              hương vị đậm đà mà gia đình vẫn trân trọng đến hôm nay.
+            </p>
+            <a
+              class="heritage-source"
+              href="https://baokhanhhoa.vn/kinh-te/201103/nuoc-mam-vinh-truong-thuong-hieu-gan-voi-lang-nghe-1982976/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Đọc bài viết về nghề mắm Vĩnh Trường trên Báo Khánh Hòa ↗
+            </a>
+            <small class="heritage-caption">
+              Ảnh tư liệu: Báo Khánh Hòa, bài viết ngày 16/03/2011.
+            </small>
+          </div>
+        </div>
+
         <!-- Các giá trị cốt lõi – trình bày dạng text, không icon rườm rà -->
         <div class="story-values">
           <div class="value-item">
@@ -239,7 +271,7 @@
 
         <!-- Ghi chú giá -->
         <p class="products-note">
-          Giá tính theo chai 500ml &nbsp;·&nbsp; Càng mắc giá càng đậm cốt, càng ngon
+          Giá tính theo chai 1 lít (1.000 ml) &nbsp;·&nbsp; Càng mắc giá càng đậm cốt, càng ngon
           &nbsp;·&nbsp; Liên hệ để hỏi giá sỉ theo lít
         </p>
 
@@ -257,7 +289,7 @@
     <!-- ============================================================
          PROOF SECTION – Hình ảnh đóng thùng sỉ & khách đặt thực tế
          Gồm 2 phần:
-           1. Ảnh đóng thùng sỉ chai 500ml giao bạn hàng lớn
+           1. Ảnh đóng thùng sỉ chai 1 lít giao bạn hàng lớn
            2. Ảnh chụp tin nhắn khách quen đặt mắm
          ============================================================ -->
     <section class="section proof-section" id="thuc-te" aria-label="Hình ảnh đóng thùng và khách đặt hàng">
@@ -272,17 +304,17 @@
           <div class="proof-wholesale-img">
             <img
               src="./assets/dong-thung-si.jpg"
-              alt="Đóng thùng mắm nhĩ 500ml bọc kín chuẩn bị giao cho bạn hàng lớn"
+              alt="Đóng thùng mắm nhĩ 1 lít bọc kín chuẩn bị giao cho bạn hàng lớn"
               class="js-zoomable"
               loading="lazy"
             />
           </div>
           <div class="proof-wholesale-body">
             <p class="proof-kicker">Giao sỉ &amp; bạn hàng lớn</p>
-            <h3>Gói thùng nhỏ nửa lít cẩn thận trước khi gửi đi</h3>
+            <h3>Gói thùng chai 1 lít cẩn thận trước khi gửi đi</h3>
             <p>
               Ngoài bán lẻ từng chai cho bữa cơm gia đình, nhà còn nhận đóng thùng
-              sỉ loại chai 500ml hoặc giao theo lít cho khách lấy nhiều và các bạn hàng lớn.
+              sỉ loại chai 1 lít (1.000 ml) hoặc giao theo nhiều lít cho khách lấy nhiều và các bạn hàng lớn.
               Mỗi thùng đều được xếp gọn, bọc túi nilon kín và buộc chắc chắn trước khi
               giao tận nơi hoặc gửi đi xa.
             </p>
@@ -319,6 +351,9 @@
             </figure>
             <figure class="feedback-item" role="listitem">
               <img src="./assets/feedback-6.jpg" alt="Tin nhắn khách quen đặt 2 lít mắm" class="js-zoomable" loading="lazy" />
+            </figure>
+            <figure class="feedback-item" role="listitem">
+              <img src="./assets/feedback-7.png" alt="Tin nhắn khách khen mắm ngon và thơm" class="js-zoomable" loading="lazy" />
             </figure>
           </div>
         </div>

@@ -115,7 +115,7 @@ function renderProductCard(product) {
         <!-- Giá tiền – hiển thị nổi bật nhất -->
         <div>
           <div class="card-price">${formatVND(product.price)}</div>
-          <div class="card-price-unit">/ chai · 500ml</div>
+          <div class="card-price-unit">/ chai · 1 lít (1.000 ml)</div>
         </div>
 
         <!-- Tên sản phẩm -->
