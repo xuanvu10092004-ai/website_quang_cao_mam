@@ -266,6 +266,53 @@ function initHero() {
 
 
 /* ============================================================
+   SCROLL REVEAL – Hiện từng phần khi người dùng lướt tới
+   ============================================================ */
+
+function initScrollReveal() {
+  const targets = Array.from(document.querySelectorAll('main > section'))
+    .filter(section => section.id !== 'hero');
+
+  if (targets.length === 0) return;
+
+  targets.forEach(section => {
+    section.classList.add('scroll-reveal');
+
+    const revealItems = section.querySelectorAll(`
+      .section-label, .section-title, .title-rule, .story-text, .heritage-story,
+      .story-values, .quality-grid, .products-intro, .products-note, .products-grid,
+      .proof-wholesale, .proof-feedback, .values-inner, .contact-inner
+    `);
+
+    revealItems.forEach((item, index) => {
+      item.classList.add('scroll-item');
+      item.style.setProperty('--item-delay', `${Math.min(index, 6) * 70}ms`);
+    });
+  });
+
+  // Trình duyệt cũ không có IntersectionObserver: hiện nội dung bình thường.
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(section => section.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, revealObserver) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -12% 0px',
+    threshold: 0.12
+  });
+
+  targets.forEach(section => observer.observe(section));
+}
+
+
+/* ============================================================
    SCROLL-TO-TOP
    ============================================================ */
 
@@ -370,7 +417,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProducts();    // 1. Render danh sách sản phẩm
   initNavbar();        // 2. Navbar sticky + hamburger + active link
   initHero();          // 3. Hero animation khi ảnh tải xong
-  initLightbox();      // 4. Phóng to ảnh đóng thùng & tin nhắn khách hàng
-  initScrollTop();     // 5. Nút cuộn lên đầu trang
-  injectContactInfo(); // 6. Điền link điện thoại / Zalo / Facebook
+  initScrollReveal();  // 4. Hiện section khi lướt tới
+  initLightbox();      // 5. Phóng to ảnh đóng thùng & tin nhắn khách hàng
+  initScrollTop();     // 6. Nút cuộn lên đầu trang
+  injectContactInfo(); // 7. Điền link điện thoại / Zalo / Facebook
 });

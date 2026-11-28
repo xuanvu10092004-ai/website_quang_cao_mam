@@ -66,6 +66,88 @@ main {
 .values-section { order: 7; }
 .contact-section { order: 8; }
 
+/* Scroll reveal: section chỉ chuyển động khi sắp bước vào khung nhìn */
+main > section.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main > section.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Các thành phần trong section xuất hiện nối tiếp nhau, tạo cảm giác tinh tế */
+main > section.scroll-reveal .scroll-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease var(--item-delay),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--item-delay);
+}
+
+main > section.scroll-reveal.is-visible .scroll-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Đường kẻ vàng kéo ra nhẹ khi tiêu đề xuất hiện */
+main > section.scroll-reveal .title-rule {
+  width: 0;
+  transition: width 0.65s ease var(--item-delay);
+}
+
+main > section.scroll-reveal.is-visible .title-rule {
+  width: 44px;
+}
+
+/* Ảnh mở ra mềm hơn nội dung chữ */
+main > section.scroll-reveal .heritage-story-image,
+main > section.scroll-reveal .proof-wholesale-img,
+main > section.scroll-reveal .feedback-item,
+main > section.scroll-reveal .card-visual {
+  overflow: hidden;
+}
+
+main > section.scroll-reveal .heritage-story-image img,
+main > section.scroll-reveal .proof-wholesale-img img,
+main > section.scroll-reveal .feedback-item img,
+main > section.scroll-reveal .card-visual img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main > section.scroll-reveal:not(.is-visible) .heritage-story-image img,
+main > section.scroll-reveal:not(.is-visible) .proof-wholesale-img img,
+main > section.scroll-reveal:not(.is-visible) .feedback-item img,
+main > section.scroll-reveal:not(.is-visible) .card-visual img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  main > section.scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  main > section.scroll-reveal .scroll-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  main > section.scroll-reveal .title-rule {
+    width: 44px;
+  }
+}
+
 /* Typography cơ bản */
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
