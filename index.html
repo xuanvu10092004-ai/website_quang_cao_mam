@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO cơ bản -->
+  <meta name="description" content="Mắm truyền thống nhà làm – không hóa chất, không chất bảo quản, đúng vị ông bà xưa. Giao ship tận nơi, có nhận đóng thùng sỉ đi xa." />
+  <meta name="theme-color" content="#563821" />
+
+  <!-- Open Graph – hiển thị đẹp khi chia sẻ Facebook / Zalo -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Mắm Truyền Thống Nhà Làm – Đậm Vị Quê Nhà" />
+  <meta property="og:description" content="Gìn giữ hương vị mắm truyền thống từ những điều bình dị nhất. Không hóa chất · Thủ công tại nhà · Giao tận nơi." />
+  <meta property="og:image"       content="assets/hero-mam-truyen-thong.png" />
+
+  <title>Mắm Truyền Thống Nhà Làm</title>
+
+  <!-- ============================================================
+       Google Fonts
+       Lora       : tiêu đề – truyền thống, sang trọng
+       Be Vietnam Pro : nội dung – gọn, dễ đọc, dấu tiếng Việt tốt
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS chính -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR – Thanh điều hướng sticky
+       Nội dung: tên thương hiệu bên trái, menu bên phải
+       ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Điều hướng chính">
+    <div class="navbar-inner">
+
+      <!-- Tên thương hiệu -->
+      <a href="#hero" class="navbar-brand" aria-label="Trang chủ">
+        Mắm Nhà Làm
+      </a>
+
+      <!-- Nút hamburger – chỉ hiện trên mobile -->
+      <button class="navbar-toggle" id="navToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Danh sách menu -->
+      <ul class="navbar-menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#hero"       class="nav-link" role="menuitem">Trang chủ</a></li>
+        <li role="none"><a href="#cau-chuyen" class="nav-link" role="menuitem">Câu chuyện</a></li>
+        <li role="none"><a href="#san-pham"   class="nav-link" role="menuitem">Sản phẩm</a></li>
+        <li role="none"><a href="#lien-he"    class="nav-link" role="menuitem">Liên hệ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION – Ảnh bìa chính
+         Ảnh: assets/hero-mam-truyen-thong.png
+         Tiêu đề lớn + mô tả + nút khám phá sản phẩm
+         ============================================================ -->
+    <section class="hero" id="hero" aria-label="Ảnh bìa trang chủ">
+
+      <!-- Lớp nền ảnh – background-size: cover, không méo -->
+      <div class="hero-bg" role="img" aria-label="Chai mắm truyền thống và nguyên liệu tự nhiên trên bàn gỗ cổ"></div>
+
+      <!-- Lớp phủ gradient để chữ dễ đọc -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <!-- Nội dung trung tâm hero -->
+      <div class="hero-content">
+        <!-- Nhãn nhỏ trên tiêu đề -->
+        <p class="hero-label">Truyền thống gia đình</p>
+
+        <!-- Tiêu đề chính – Lora italic, lớn -->
+        <h1 class="hero-title">Đậm vị quê nhà</h1>
+
+        <!-- Mô tả ngắn -->
+        <p class="hero-desc">
+          Gìn giữ hương vị mắm truyền thống<br class="break-desktop" />
+          từ những điều bình dị nhất.
+        </p>
+
+        <!-- Nút cuộn xuống khu vực sản phẩm -->
+        <a href="#san-pham" class="btn-hero" aria-label="Xem danh sách sản phẩm">
+          Khám phá sản phẩm
+          <!-- Mũi tên xuống nhỏ -->
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TRUST BANNER – Điểm nhấn uy tín ngay sau Hero
+         Hiển thị sau ảnh bìa, trước câu chuyện
+         Mục đích: tạo ngay cảm giác tin tưởng cho khách mới
+         ============================================================ -->
+    <section class="trust-banner" id="tin-tuong" aria-label="Niềm tin khách hàng">
+      <div class="trust-banner-inner">
+        <p class="trust-label">Được tin chọn</p>
+        <h2 class="trust-heading">Hàng trăm khách hàng<br/><em>đã tin chọn</em></h2>
+        <p class="trust-desc">
+          Niềm tin của khách hàng là động lực để gia đình tiếp tục gìn giữ
+          và mang hương vị mắm truyền thống đến nhiều gia đình hơn.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         BRAND STORY – Câu chuyện làm mắm truyền thống
+         Trình bày bằng typography đẹp, không hoa văn rườm rà
+         ============================================================ -->
+    <section class="section story-section" id="cau-chuyen" aria-label="Câu chuyện thương hiệu">
+      <div class="story-inner">
+
+        <!-- Nhãn section -->
+        <span class="section-label">Câu chuyện</span>
+
+        <!-- Tiêu đề section -->
+        <h2 class="section-title">Từ bàn tay<br/><em>ông bà để lại</em></h2>
+
+        <!-- Đường kẻ trang trí -->
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <!-- Nội dung câu chuyện – ngắn gọn, chân thực -->
+        <div class="story-text">
+          <p>
+            Mắm nhà làm không phải chuyện một sớm một chiều. Từng mẻ cá tươi được chọn lọc kỹ, 
+            ướp muối đúng tỉ lệ, rồi ủ trong chum sành qua nhiều tháng nắng gió. 
+            Không rút ngắn thời gian, không thêm bất cứ thứ gì ngoài cá và muối biển.
+          </p>
+          <p>
+            Đó là cách ông bà làm ngày trước. Và đó cũng là cách chúng tôi tiếp tục 
+            gìn giữ đến hôm nay — để mỗi chai mắm mang đến bàn ăn 
+            không chỉ là hương vị, mà còn là ký ức của những bữa cơm sum vầy.
+          </p>
+        </div>
+
+        <!-- Các giá trị cốt lõi – trình bày dạng text, không icon rườm rà -->
+        <div class="story-values">
+          <div class="value-item">
+            <h3>Không hóa chất</h3>
+            <p>Không phụ gia, không chất tạo màu, không chất bảo quản công nghiệp.</p>
+          </div>
+          <div class="value-item">
+            <h3>Ủ đủ thời gian</h3>
+            <p>Mỗi mẻ mắm được ủ đủ tháng ngày, không vội vàng, không rút ngắn quy trình.</p>
+          </div>
+          <div class="value-item">
+            <h3>Làm thủ công</h3>
+            <p>Tự tay pha chế và kiểm tra từng mẻ, đúng chất mắm nhà làm truyền thống.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         QUALITY SECTION – Chất lượng bắt đầu từ sự tận tâm
+         Thêm vào trước danh sách sản phẩm
+         Nội dung 3 cột: hương vị – sự chăm chút – niềm tin
+         ============================================================ -->
+    <section class="section quality-section" id="chat-luong" aria-label="Chất lượng sản phẩm">
+      <div class="quality-inner">
+
+        <span class="section-label">Chất lượng</span>
+        <h2 class="section-title">Chất lượng bắt đầu<br/><em>từ sự tận tâm</em></h2>
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <!-- Ba ý chính về chất lượng – dạng text grid tối giản -->
+        <div class="quality-grid">
+
+          <div class="quality-item">
+            <!-- Số thứ tự nhỏ tạo cảm giác chỉn chu -->
+            <span class="quality-num">01</span>
+            <h3>Hương vị truyền thống</h3>
+            <p>
+              Gìn giữ hương vị mắm quen thuộc của gia đình qua nhiều thế hệ.
+              Vị đậm đà tự nhiên, không pha tạp, đúng như cách ông bà làm.
+            </p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-num">02</span>
+            <h3>Sự chăm chút</h3>
+            <p>
+              Mỗi sản phẩm đều được gia đình quan tâm trong suốt quá trình chuẩn bị —
+              từ khâu chọn nguyên liệu, ủ mắm cho đến khi đóng chai.
+            </p>
+          </div>
+
+          <div class="quality-item">
+            <span class="quality-num">03</span>
+            <h3>Niềm tin khách hàng</h3>
+            <p>
+              Hàng trăm khách hàng đã mua và trải nghiệm sản phẩm.
+              Nhiều người quay lại đặt thêm, và giới thiệu cho người thân, bạn bè.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         PRODUCT SECTION – Danh sách sản phẩm
+         Dữ liệu được đọc từ data.js và render bởi app.js
+         ============================================================ -->
+    <section class="section products-section" id="san-pham" aria-label="Danh sách sản phẩm">
+      <div class="products-inner">
+
+        <span class="section-label">Sản phẩm</span>
+        <h2 class="section-title">Hương vị<br/><em>từ gia đình</em></h2>
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <!-- Lời giới thiệu ngắn trước danh sách sản phẩm -->
+        <p class="products-intro">
+          Sản phẩm mắm truyền thống được gia đình chuẩn bị với sự tận tâm,
+          mong muốn mang đến hương vị thân thuộc trong mỗi bữa cơm.
+        </p>
+
+        <!-- Ghi chú giá -->
+        <p class="products-note">
+          Giá tính theo chai 500ml &nbsp;·&nbsp; Càng mắc giá càng đậm cốt, càng ngon
+          &nbsp;·&nbsp; Liên hệ để hỏi giá sỉ theo lít
+        </p>
+
+        <!-- Lưới sản phẩm – JavaScript sẽ điền nội dung vào đây -->
+        <div class="products-grid" id="products-grid" role="list">
+          <noscript>
+            <p class="noscript-msg">Vui lòng bật JavaScript để xem danh sách sản phẩm.</p>
+          </noscript>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TRADITIONAL VALUES – Giá trị truyền thống
+         Thiết kế tối giản, tập trung vào nội dung và typography
+         ============================================================ -->
+    <section class="values-section" id="gia-tri" aria-label="Giá trị truyền thống">
+      <div class="values-inner">
+        <span class="section-label section-label--light">Cam kết</span>
+        <h2 class="section-title section-title--light">
+          Mỗi chai mắm là<br/><em>một lời hứa</em>
+        </h2>
+        <div class="title-rule title-rule--light" aria-hidden="true"></div>
+
+        <div class="values-grid">
+          <div class="value-block">
+            <h3>Cá tươi chọn lọc</h3>
+            <p>Chỉ dùng cá tươi nguyên con, ướp muối đúng tỉ lệ từ ngày đầu tiên. Không dùng cá đông lạnh hay cá kém chất lượng.</p>
+          </div>
+          <div class="value-block">
+            <h3>Muối biển tự nhiên</h3>
+            <p>Muối hạt từ ruộng muối truyền thống, không qua xử lý hóa học. Đây là yếu tố quyết định độ ngon và hương thơm tự nhiên của mắm.</p>
+          </div>
+          <div class="value-block">
+            <h3>Quy trình sạch</h3>
+            <p>Dụng cụ ủ được vệ sinh kỹ trước mỗi mẻ. Môi trường ủ thoáng, sạch sẽ. Không để tạp chất lẫn vào trong quá trình ủ.</p>
+          </div>
+          <div class="value-block">
+            <h3>Kiểm tra từng mẻ</h3>
+            <p>Mỗi mẻ mắm đều được nếm thử và kiểm tra trước khi đóng chai. Chỉ khi đạt vị đúng chuẩn mới được xuất bán đến tay khách hàng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CONTACT SECTION – Thông tin liên hệ và đặt hàng
+         SĐT, Zalo, Facebook – lấy từ CONTACT trong data.js
+         ============================================================ -->
+    <section class="section contact-section" id="lien-he" aria-label="Thông tin liên hệ">
+      <div class="contact-inner">
+
+        <span class="section-label">Liên hệ</span>
+        <h2 class="section-title">Thưởng thức<br/><em>hương vị mắm nhà làm</em></h2>
+        <div class="title-rule" aria-hidden="true"></div>
+
+        <p class="contact-desc">
+          Nếu bạn muốn tìm hiểu thêm về sản phẩm hoặc đặt hàng,
+          hãy liên hệ trực tiếp với gia đình.<br/>
+          Chúng tôi luôn sẵn lòng tư vấn.
+        </p>
+
+        <!-- Các nút liên hệ -->
+        <div class="contact-actions">
+          <a href="#" data-contact="call" class="contact-btn contact-btn--call">
+            Gọi điện
+            <span class="contact-num">0943 743 329</span>
+          </a>
+          <a href="#" data-contact="zalo" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn--zalo">
+            Nhắn Zalo
+            <span class="contact-num">0943 743 329</span>
+          </a>
+          <a href="#" data-contact="facebook" target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn--facebook">
+            Facebook
+            <span class="contact-num">Nhắn tin ngay</span>
+          </a>
+        </div>
+
+        <!-- Thông tin giao hàng bổ sung -->
+        <div class="shipping-info">
+          <div class="shipping-item">
+            <strong>Giao lẻ tận nơi</strong>
+            <span>Liên hệ để hỏi phí ship theo khu vực</span>
+          </div>
+          <div class="shipping-divider" aria-hidden="true"></div>
+          <div class="shipping-item">
+            <strong>Giao sỉ đi xa</strong>
+            <span>Đóng thùng carton chắc chắn, an toàn khi vận chuyển</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER – Chân trang
+       Tên thương hiệu, thông tin liên hệ, bản quyền
+       ============================================================ -->
+  <footer class="site-footer" aria-label="Chân trang">
+    <div class="footer-inner">
+
+      <!-- Tên thương hiệu và slogan -->
+      <div class="footer-brand">
+        <p class="footer-brand-name">Mắm Nhà Làm</p>
+        <p class="footer-brand-tagline">Truyền thống · Thủ công · Không hóa chất</p>
+      </div>
+
+      <!-- Điều hướng footer -->
+      <nav class="footer-nav" aria-label="Điều hướng chân trang">
+        <a href="#hero">Trang chủ</a>
+        <a href="#cau-chuyen">Câu chuyện</a>
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <!-- Liên hệ footer -->
+      <div class="footer-contacts">
+        <a href="#" data-contact="call"     class="footer-contact-link">0943 743 329</a>
+        <a href="#" data-contact="zalo"     class="footer-contact-link" target="_blank" rel="noopener noreferrer">Zalo</a>
+        <a href="#" data-contact="facebook" class="footer-contact-link" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+
+      <!-- Bản quyền -->
+      <p class="footer-copy">
+        &copy; 2025 Mắm Nhà Làm. Tất cả quyền được bảo lưu.
+      </p>
+
+    </div>
+  </footer>
+
+
+  <!-- Nút cuộn lên đầu trang -->
+  <button id="scrollTop" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+
+  <!-- ============================================================
+       SCRIPT – Load data trước, app sau
+       data.js : chứa CONTACT và PRODUCTS (chỉnh sửa tại đây)
+       app.js  : logic render và tương tác
+       ============================================================ -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

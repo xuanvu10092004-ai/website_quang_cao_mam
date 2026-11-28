@@ -1,0 +1,1235 @@
+/* ============================================================
+   STYLE.CSS – Giao diện website Mắm Truyền Thống Nhà Làm
+   Phong cách: Vietnamese Traditional Food Brand – Premium Editorial
+   Bảng màu chuẩn theo thiết kế hệ thống
+   ============================================================ */
+
+
+/* ============================================================
+   1. RESET & BIẾN CSS TOÀN CỤC
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* --- Bảng màu chính --- */
+  --cream-main:    #F7F2E8;   /* nền chính – kem ấm */
+  --cream-alt:     #EFE4D1;   /* nền phụ – kem đậm hơn */
+  --brown-dark:    #563821;   /* nâu đậm – màu accent chính */
+  --brown-mid:     #98724D;   /* nâu trung – text phụ, border */
+  --gold:          #C58B32;   /* vàng mắm – highlight */
+  --text-main:     #30251D;   /* màu chữ chính */
+  --white-cream:   #FFFDF8;   /* trắng kem – nền card, text trên nền tối */
+
+  /* --- Font --- */
+  --font-serif:    'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans:     'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+
+  /* --- Khoảng cách --- */
+  --section-pad-v: 5rem;
+  --section-pad-h: 1.5rem;
+  --max-width:     1080px;
+
+  /* --- Transition --- */
+  --ease:          0.25s ease;
+}
+
+/* Cuộn mượt toàn trang */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream-main);
+  color: var(--text-main);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography cơ bản */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul { list-style: none; }
+
+/* ============================================================
+   2. NAVBAR – Thanh điều hướng sticky
+   Nền trắng kem, sticky khi cuộn, có hiệu ứng shadow nhẹ
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white-cream);
+  border-bottom: 1px solid var(--cream-alt);
+  transition: box-shadow var(--ease);
+}
+
+/* Thêm class .scrolled qua JS khi cuộn xuống */
+.navbar.scrolled {
+  box-shadow: 0 2px 20px rgba(48, 37, 29, 0.09);
+}
+
+.navbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--section-pad-h);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Tên thương hiệu bên trái */
+.navbar-brand {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  transition: color var(--ease);
+}
+.navbar-brand:hover { color: var(--gold); }
+
+/* Danh sách menu bên phải */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Link menu */
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--brown-mid);
+  letter-spacing: 0.03em;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--ease);
+}
+
+/* Gạch chân xuất hiện khi hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--brown-dark);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Nút hamburger – chỉ hiện trên mobile */
+.navbar-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.navbar-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--brown-dark);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+/* ============================================================
+   3. HERO SECTION – Ảnh bìa chính
+   Ảnh: assets/hero-mam-truyen-thong.png
+   Desktop: 580px; Mobile: tự điều chỉnh
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 60vw, 650px); /* linh hoạt: min 420 – max 650 */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* nội dung lệch trái, giống editorial */
+}
+
+/* Lớp ảnh nền – không dùng <img> để tránh kéo méo */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/hero-mam-truyen-thong.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  /* Phóng to nhẹ khi tải để tạo cảm giác ấm áp */
+  transform: scale(1.03);
+  transition: transform 1.2s ease;
+}
+
+/* Khi hero vào viewport, reset scale (khai báo class .loaded qua JS) */
+.hero.loaded .hero-bg {
+  transform: scale(1);
+}
+
+/* Lớp phủ gradient – tối nhẹ từ trái sang phải để chữ nổi */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(48, 37, 29, 0.68) 0%,
+    rgba(48, 37, 29, 0.42) 50%,
+    rgba(48, 37, 29, 0.10) 100%
+  );
+}
+
+/* Nội dung trung tâm hero – lệch về bên trái theo phong cách editorial */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Giới hạn chiều rộng để nội dung chỉ chiếm nửa trái trên desktop */
+  max-width: 560px;
+  padding-left: clamp(1.5rem, 6vw, 5rem);
+  padding-right: 1.5rem;
+}
+
+/* Nhãn nhỏ phía trên tiêu đề */
+.hero-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* Tiêu đề lớn – Lora italic */
+.hero-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 600;
+  color: var(--white-cream);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Mô tả dưới tiêu đề */
+.hero-desc {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: rgba(255, 253, 248, 0.88);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+/* Xuống dòng chỉ trên desktop */
+.break-desktop { display: inline; }
+
+/* Nút CTA hero */
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--gold);
+  color: var(--white-cream);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.8rem 1.8rem;
+  border: 1.5px solid var(--gold);
+  transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+
+.btn-hero svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform var(--ease);
+}
+
+.btn-hero:hover {
+  background: transparent;
+  color: var(--white-cream);
+  border-color: var(--white-cream);
+  transform: translateY(-2px);
+}
+.btn-hero:hover svg {
+  transform: translateY(3px);
+}
+
+
+/* ============================================================
+   4. HELPER – Label và Title chung cho các section
+   ============================================================ */
+
+/* Container chung cho các section có padding đều */
+.section {
+  padding: var(--section-pad-v) var(--section-pad-h);
+}
+
+/* Nhãn nhỏ trên tiêu đề section */
+.section-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+/* Biến thể sáng – dùng trên nền tối */
+.section-label--light { color: rgba(197, 139, 50, 0.9); }
+
+/* Tiêu đề section – Lora, có phần in nghiêng để nhấn */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brown-dark);
+}
+
+/* Biến thể sáng */
+.section-title--light { color: var(--white-cream); }
+.section-title--light em { color: rgba(197, 139, 50, 0.9); }
+
+/* Đường kẻ trang trí ngắn dưới tiêu đề */
+.title-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 2.5rem;
+}
+.title-rule--light { background: rgba(197, 139, 50, 0.6); }
+
+
+/* ============================================================
+   5. BRAND STORY – Section câu chuyện
+   Nền trắng kem sáng, chú trọng typography
+   ============================================================ */
+.story-section {
+  background: var(--white-cream);
+}
+
+.story-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Đoạn văn câu chuyện */
+.story-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.story-text p {
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: var(--text-main);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Grid 3 giá trị cốt lõi */
+.story-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--cream-alt);
+}
+
+.value-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  margin-bottom: 0.5rem;
+}
+
+.value-item p {
+  font-size: 0.85rem;
+  color: var(--brown-mid);
+  line-height: 1.65;
+}
+
+
+/* ============================================================
+   6. PRODUCTS SECTION – Danh sách sản phẩm
+   Nền kem nhẹ, catalogue cao cấp
+   ============================================================ */
+.products-section {
+  background: var(--cream-main);
+}
+
+.products-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Ghi chú nhỏ về giá */
+.products-note {
+  font-size: 0.84rem;
+  color: var(--brown-mid);
+  margin-bottom: 2.8rem;
+  line-height: 1.6;
+}
+
+/* Lưới sản phẩm – 3 cột trên desktop, xuống dần */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+
+/* ---- Thẻ sản phẩm ---- */
+.product-card {
+  background: var(--white-cream);
+  border: 1px solid var(--cream-alt);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 32px rgba(86, 56, 33, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Nhãn góc – "Phổ biến", "Ngon nhất" */
+.product-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--brown-dark);
+  color: var(--white-cream);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  z-index: 2;
+}
+
+/* Vùng ảnh sản phẩm – placeholder đẹp khi chưa có ảnh thật */
+.card-visual {
+  aspect-ratio: 4 / 5;
+  background: var(--cream-alt);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ảnh sản phẩm thật (khi đã thêm) */
+.card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .card-visual img {
+  transform: scale(1.04);
+}
+
+/* Khung giữ chỗ – hiện khi chưa có ảnh */
+.card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 1rem;
+  color: var(--brown-mid);
+}
+
+/* Hình vẽ chai SVG trong placeholder */
+.placeholder-bottle {
+  opacity: 0.35;
+}
+
+/* Text ghi chú trong placeholder */
+.placeholder-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Vùng thông tin sản phẩm */
+.card-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+}
+
+/* Giá tiền – nổi bật nhất */
+.card-price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.card-price-unit {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--brown-mid);
+  margin-top: 0.1rem;
+}
+
+/* Tên sản phẩm */
+.card-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 0.4rem;
+}
+
+/* Mô tả ngắn */
+.card-desc {
+  font-size: 0.87rem;
+  color: var(--brown-mid);
+  line-height: 1.6;
+}
+
+/* Danh sách đặc điểm */
+.card-features {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.card-features li {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Dấu gạch ngang thay vì bullet */
+.card-features li::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  margin-top: 0.1rem;
+}
+
+/* Nút nhắn Zalo hỏi mua – nằm dưới cùng card */
+.btn-ask-zalo {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  background: var(--brown-dark);
+  color: var(--white-cream);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--brown-dark);
+  transition: background var(--ease), color var(--ease);
+  text-decoration: none;
+}
+
+.btn-ask-zalo:hover {
+  background: transparent;
+  color: var(--brown-dark);
+}
+
+
+/* ============================================================
+   7. TRADITIONAL VALUES – Nền nâu đậm, chữ sáng
+   Giá trị truyền thống, thiết kế tối giản
+   ============================================================ */
+.values-section {
+  background: var(--brown-dark);
+  padding: var(--section-pad-v) var(--section-pad-h);
+}
+
+.values-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Lưới 2x2 trên desktop */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255, 253, 248, 0.12);
+  border-left: 1px solid rgba(255, 253, 248, 0.12);
+}
+
+/* Mỗi ô giá trị */
+.value-block {
+  padding: 2rem 2.2rem;
+  border-right: 1px solid rgba(255, 253, 248, 0.12);
+  border-bottom: 1px solid rgba(255, 253, 248, 0.12);
+}
+
+.value-block h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white-cream);
+  margin-bottom: 0.65rem;
+}
+
+.value-block p {
+  font-size: 0.87rem;
+  color: rgba(255, 253, 248, 0.6);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+
+/* ============================================================
+   8. CONTACT SECTION – Nền kem phụ
+   Thông tin liên hệ, nút gọi/zalo/facebook
+   ============================================================ */
+.contact-section {
+  background: var(--cream-alt);
+}
+
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-desc {
+  font-size: 0.95rem;
+  color: var(--brown-mid);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+/* Nhóm nút liên hệ */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+/* Nút liên hệ chung */
+.contact-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 160px;
+  padding: 1.2rem 1.4rem;
+  border: 1.5px solid var(--brown-mid);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all var(--ease);
+  text-decoration: none;
+}
+
+.contact-btn:hover {
+  background: var(--brown-dark);
+  border-color: var(--brown-dark);
+  color: var(--white-cream);
+}
+
+/* Số điện thoại / mô tả nhỏ trong nút */
+.contact-num {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 0.3rem;
+  color: var(--brown-dark);
+  transition: color var(--ease);
+}
+
+.contact-btn:hover .contact-num {
+  color: rgba(255, 253, 248, 0.8);
+}
+
+/* Thông tin giao hàng */
+.shipping-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--brown-mid);
+  opacity: 0.75;
+}
+
+.shipping-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.shipping-item strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.shipping-item span {
+  font-size: 0.84rem;
+  color: var(--brown-mid);
+  line-height: 1.5;
+}
+
+.shipping-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--brown-mid);
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+  opacity: 0.4;
+}
+
+
+/* ============================================================
+   9. FOOTER
+   Nền nâu đậm, chữ sáng, layout đơn giản
+   ============================================================ */
+.site-footer {
+  background: #2A1A10;
+  color: var(--white-cream);
+  padding: 3.5rem var(--section-pad-h) 2rem;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 2rem;
+}
+
+/* Thương hiệu */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footer-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white-cream);
+}
+
+.footer-brand-tagline {
+  font-size: 0.75rem;
+  color: rgba(255, 253, 248, 0.45);
+  letter-spacing: 0.04em;
+}
+
+/* Điều hướng footer – căn giữa */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-nav a {
+  font-size: 0.82rem;
+  color: rgba(255, 253, 248, 0.55);
+  transition: color var(--ease);
+  letter-spacing: 0.03em;
+}
+
+.footer-nav a:hover {
+  color: var(--white-cream);
+}
+
+/* Liên hệ footer – căn phải */
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.footer-contact-link {
+  font-size: 0.82rem;
+  color: rgba(255, 253, 248, 0.55);
+  transition: color var(--ease);
+}
+.footer-contact-link:hover { color: var(--gold); }
+
+/* Bản quyền – full width bên dưới */
+.footer-copy {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(255, 253, 248, 0.25);
+  padding-top: 2rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255, 253, 248, 0.08);
+}
+
+
+/* ============================================================
+   10. SCROLL-TO-TOP BUTTON
+   Nút tròn nhỏ cố định góc phải dưới
+   ============================================================ */
+#scrollTop {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 40px;
+  height: 40px;
+  background: var(--brown-dark);
+  color: var(--white-cream);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, background var(--ease);
+  z-index: 999;
+}
+
+#scrollTop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#scrollTop:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+#scrollTop svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* ============================================================
+   11. NOSCRIPT
+   ============================================================ */
+.noscript-msg {
+  text-align: center;
+  color: var(--brown-mid);
+  padding: 3rem;
+  font-size: 0.95rem;
+}
+
+
+/* ============================================================
+   12. RESPONSIVE – Tablet & Mobile
+   ============================================================ */
+
+/* Tablet – 1024px */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-contacts {
+    align-items: flex-start;
+  }
+
+  .footer-copy {
+    grid-column: 1 / -1;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile lớn – 768px */
+@media (max-width: 768px) {
+
+  :root {
+    --section-pad-v: 3.5rem;
+  }
+
+  /* Navbar: hiện hamburger, ẩn menu */
+  .navbar-toggle {
+    display: flex;
+  }
+
+  .navbar-menu {
+    display: none; /* ẩn mặc định */
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--white-cream);
+    border-top: 1px solid var(--cream-alt);
+    border-bottom: 1px solid var(--cream-alt);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 0;
+    box-shadow: 0 8px 24px rgba(48, 37, 29, 0.1);
+    z-index: 99;
+  }
+
+  /* Menu mở – thêm class .open qua JS */
+  .navbar-menu.open {
+    display: flex;
+  }
+
+  .navbar-menu li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--cream-alt);
+  }
+
+  .nav-link::after { display: none; }
+
+  /* Hero nhỏ hơn trên mobile */
+  .hero {
+    height: clamp(360px, 70vw, 480px);
+    align-items: flex-end; /* nội dung xuống dưới */
+  }
+
+  .hero-content {
+    padding: 0 1.25rem 2.5rem;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+  }
+
+  .break-desktop { display: none; }
+
+  /* Story values: 1 cột */
+  .story-values {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Products: 1 cột */
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Values grid: 1 cột */
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contact actions: 1 cột */
+  .contact-actions {
+    flex-direction: column;
+  }
+
+  .contact-btn {
+    min-width: 100%;
+  }
+
+  .shipping-info {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .shipping-divider { display: none; }
+
+  /* Footer: xếp dọc */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .footer-contacts {
+    align-items: center;
+  }
+}
+
+/* Mobile nhỏ – 420px */
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .value-block {
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+
+/* ============================================================
+   PHẦN BỔ SUNG – NÂNG CẤP UY TÍN & NIỀM TIN
+   Thêm vào sau phần CSS gốc, không ghi đè
+   ============================================================ */
+
+
+/* ============================================================
+   TRUST BANNER – Điểm nhấn uy tín ngay sau Hero
+   Nền kem nhẹ hơn, chữ lớn, thanh lịch, không phô trương
+   ============================================================ */
+.trust-banner {
+  background: var(--cream-alt);
+  padding: 4rem var(--section-pad-h);
+  text-align: center;
+  border-bottom: 1px solid var(--brown-mid);
+  border-bottom-color: rgba(152, 114, 77, 0.2);
+}
+
+.trust-banner-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Nhãn nhỏ trên tiêu đề trust */
+.trust-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* Tiêu đề lớn, Lora, nhấn mạnh bằng italic */
+.trust-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.trust-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brown-dark);
+}
+
+/* Mô tả dưới tiêu đề – chữ nhẹ, không rườm rà */
+.trust-desc {
+  font-size: clamp(0.93rem, 2vw, 1.05rem);
+  color: var(--brown-mid);
+  line-height: 1.75;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+
+/* ============================================================
+   QUALITY SECTION – Chất lượng bắt đầu từ sự tận tâm
+   Nền trắng kem, 3 cột với số thứ tự và typography rõ ràng
+   ============================================================ */
+.quality-section {
+  background: var(--white-cream);
+  border-top: 1px solid rgba(152, 114, 77, 0.15);
+}
+
+.quality-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Lưới 3 cột trên desktop */
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  /* Dùng đường kẻ dọc giữa các cột thay vì card riêng lẻ */
+  border-top: 1px solid rgba(152, 114, 77, 0.2);
+}
+
+/* Mỗi cột chất lượng */
+.quality-item {
+  padding: 2.4rem 2rem 2rem;
+  position: relative;
+}
+
+/* Đường kẻ dọc giữa các cột (trừ cột đầu) */
+.quality-item + .quality-item {
+  border-left: 1px solid rgba(152, 114, 77, 0.2);
+}
+
+/* Số thứ tự nhỏ phía trên – tạo cảm giác chỉn chu, có hệ thống */
+.quality-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--cream-alt);           /* màu rất nhạt, chỉ gợi ý */
+  line-height: 1;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+
+/* Tiêu đề mục chất lượng */
+.quality-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+/* Nội dung mô tả */
+.quality-item p {
+  font-size: 0.88rem;
+  color: var(--brown-mid);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+
+/* ============================================================
+   PRODUCTS SECTION – Bổ sung lời giới thiệu
+   products-intro: đoạn văn ngắn trước danh sách sản phẩm
+   ============================================================ */
+
+/* Lời giới thiệu ngắn trước grid sản phẩm – chữ nhẹ, khoảng cách thoáng */
+.products-intro {
+  font-size: clamp(0.93rem, 2vw, 1.02rem);
+  color: var(--brown-mid);
+  line-height: 1.75;
+  font-weight: 300;
+  max-width: 580px;              /* không để chữ quá dài gây khó đọc */
+  margin-bottom: 1rem;           /* khoảng cách trước dòng ghi chú giá */
+}
+
+
+/* ============================================================
+   RESPONSIVE BỔ SUNG – Các section mới
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .quality-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Hàng thứ 3 ở tablet: cột thứ 3 không có border-left */
+  .quality-item:nth-child(odd) {
+    border-left: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  /* Trust banner chữ nhỏ hơn trên mobile */
+  .trust-banner {
+    padding: 3rem var(--section-pad-h);
+  }
+
+  /* Quality: 1 cột trên mobile */
+  .quality-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quality-item + .quality-item {
+    border-left: none;
+    border-top: 1px solid rgba(152, 114, 77, 0.2);
+  }
+
+  .quality-item:nth-child(odd) {
+    border-left: none;
+  }
+
+  .quality-item {
+    padding: 1.8rem 0;
+  }
+
+  /* Products intro: giảm padding trên mobile */
+  .products-intro {
+    max-width: 100%;
+  }
+}
