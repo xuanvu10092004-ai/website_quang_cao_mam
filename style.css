@@ -51,6 +51,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Ưu tiên sản phẩm và giá để khách xem nhanh ngay sau phần mở đầu */
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero { order: 1; }
+.trust-banner { order: 2; }
+.products-section { order: 3; }
+.proof-section { order: 4; }
+.story-section { order: 5; }
+.quality-section { order: 6; }
+.values-section { order: 7; }
+.contact-section { order: 8; }
+
 /* Typography cơ bản */
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
