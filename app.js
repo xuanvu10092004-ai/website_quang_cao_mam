@@ -279,7 +279,7 @@ function initScrollReveal() {
     section.classList.add('scroll-reveal');
 
     const revealItems = section.querySelectorAll(`
-      .section-label, .section-title, .title-rule, .story-text, .heritage-story,
+      .section-label, .section-title, .title-rule, .story-text, .heritage-story, .heritage-process,
       .story-values, .quality-grid, .products-intro, .products-note, .products-grid,
       .proof-wholesale, .proof-feedback, .values-inner, .contact-inner
     `);
