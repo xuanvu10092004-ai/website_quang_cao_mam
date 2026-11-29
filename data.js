@@ -45,7 +45,7 @@ const PRODUCTS = [
     detail: [
       "Cốt đậm đà, thơm nức mũi",
       "Mùi cá tự nhiên không pha tạp",
-      "Nêm ít, nêm đậm – tiết kiệm hơn",
+      "Nêm ít, nêm đậm, tiết kiệm hơn",
     ],
   },
   {
@@ -56,7 +56,7 @@ const PRODUCTS = [
     badge: "Ngon nhất",
     desc: "Dòng ngon nhất, cốt nhỉ tinh túy, vị thanh ngọt hậu sâu đặc trưng.",
     detail: [
-      "Nhỉ cốt tinh túy – không pha loãng",
+      "Nhỉ cốt tinh túy, không pha loãng",
       "Thanh ngọt tự nhiên, hậu vị sâu",
       "Đúng chất mắm ông bà xưa để dành",
     ],

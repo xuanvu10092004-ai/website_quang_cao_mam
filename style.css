@@ -765,9 +765,9 @@ ul { list-style: none; }
   line-height: 1.5;
 }
 
-/* Dấu gạch ngang thay vì bullet */
+/* Dấu chấm nhỏ thay cho gạch ngang */
 .card-features li::before {
-  content: '—';
+  content: '•';
   color: var(--gold);
   flex-shrink: 0;
   font-size: 0.75rem;
