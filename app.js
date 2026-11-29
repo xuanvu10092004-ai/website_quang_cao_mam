@@ -171,9 +171,9 @@ function renderProducts() {
  * - Đánh dấu nav-link active theo section đang xem (IntersectionObserver)
  */
 function initNavbar() {
-  const navbar   = document.getElementById('navbar');
-  const toggle   = document.getElementById('navToggle');
-  const menu     = document.getElementById('navMenu');
+  const navbar = document.getElementById('navbar');
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
   const navLinks = document.querySelectorAll('.nav-link');
 
   if (!navbar) return;
@@ -245,7 +245,7 @@ function initNavbar() {
  * kích hoạt animation scale nhẹ.
  */
 function initHero() {
-  const hero   = document.querySelector('.hero');
+  const hero = document.querySelector('.hero');
   const heroBg = document.querySelector('.hero-bg');
   if (!hero || !heroBg) return;
 
